@@ -17,7 +17,7 @@ class AbonentRepositoryTest {
 
     @BeforeEach
     void setUp() {
-        repository = new AbonentRepository();
+        repository = new AbonentRepositoryInMemoryImpl();
     }
 
     private Abonent newAbonent(String surname) {
