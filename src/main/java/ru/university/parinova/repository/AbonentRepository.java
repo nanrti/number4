@@ -9,6 +9,8 @@ public interface AbonentRepository {
 
     Abonent add(Abonent abonent);
 
+    void update(Abonent abonent);
+
     List<Abonent> findAll();
 
     Optional<Abonent> findById(int id);

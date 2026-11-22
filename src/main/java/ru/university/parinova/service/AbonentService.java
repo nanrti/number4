@@ -51,6 +51,7 @@ public class AbonentService {
         if (surname != null) abonent.setSurname(surname);
         if (name != null) abonent.setName(name);
         if (phones != null) abonent.setPhones(phones);
+        repository.update(abonent);
     }
 
     public Abonent getById(int id) {

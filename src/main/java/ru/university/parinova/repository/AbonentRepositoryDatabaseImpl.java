@@ -71,6 +71,33 @@ public class AbonentRepositoryDatabaseImpl implements AbonentRepository {
     }
 
     @Override
+    public void update(Abonent abonent) {
+        String sql = "UPDATE abonent SET surname = ?, name = ? WHERE id = ?";
+        try (Connection connection = dataSource.getConnection()) {
+            try {
+                connection.setAutoCommit(false);
+                try (PreparedStatement ps = connection.prepareStatement(sql)) {
+                    ps.setString(1, abonent.getSurname());
+                    ps.setString(2, abonent.getName());
+                    ps.setInt(3, abonent.getId());
+                    ps.executeUpdate();
+                }
+                try (PreparedStatement ps = connection.prepareStatement("DELETE FROM phone WHERE abonent_id = ?")) {
+                    ps.setInt(1, abonent.getId());
+                    ps.executeUpdate();
+                }
+                insertPhones(connection, abonent.getId(), abonent.getPhones());
+                connection.commit();
+            } catch (SQLException e) {
+                rollbackQuietly(connection);
+                throw e;
+            }
+        } catch (SQLException e) {
+            throw new DatabaseException("Не удалось обновить абонента: " + e.getMessage(), e);
+        }
+    }
+
+    @Override
     public List<Abonent> findAll() {
         try (Connection connection = dataSource.getConnection()) {
             Map<Integer, List<String>> phonesByAbonent = loadAllPhones(connection);

@@ -18,6 +18,16 @@ public class AbonentRepositoryInMemoryImpl implements AbonentRepository {
     }
 
     @Override
+    public void update(Abonent abonent) {
+        for (int i = 0; i < abonents.size(); i++) {
+            if (abonents.get(i).getId() == abonent.getId()) {
+                abonents.set(i, abonent);
+                return;
+            }
+        }
+    }
+
+    @Override
     public List<Abonent> findAll() {
         return new ArrayList<>(abonents);
     }
