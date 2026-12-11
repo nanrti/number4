@@ -16,4 +16,8 @@ public interface AbonentRepository {
     Optional<Abonent> findById(int id);
 
     boolean deleteById(int id);
+
+    List<Abonent> findBySurname(String surname);
+
+    List<Abonent> findByPhone(String phone);
 }
