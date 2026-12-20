@@ -1,11 +1,13 @@
 package ru.university.parinova.service;
 
+import org.springframework.stereotype.Service;
 import ru.university.parinova.exception.AbonentNotFoundException;
 import ru.university.parinova.model.Abonent;
 import ru.university.parinova.repository.AbonentRepository;
 
 import java.util.List;
 
+@Service
 public class AbonentService {
     private final AbonentRepository repository;
 

@@ -1,19 +1,34 @@
 package ru.university.parinova.Controller;
 
+import org.springframework.boot.CommandLineRunner;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
+import org.springframework.stereotype.Component;
 import ru.university.parinova.exception.BusinessException;
 import ru.university.parinova.model.Abonent;
 import ru.university.parinova.service.AbonentService;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.NoSuchElementException;
 import java.util.Scanner;
 
-public class Consol {
+@Component
+@ConditionalOnProperty(name = "app.console.enabled", havingValue = "true")
+public class Consol implements CommandLineRunner {
     private final AbonentService service;
     private final Scanner scanner = new Scanner(System.in);
 
     public Consol(AbonentService service) {
         this.service = service;
+    }
+
+    @Override
+    public void run(String... args) {
+        try {
+            start();
+        } catch (NoSuchElementException e) {
+            System.out.println("Консольный ввод недоступен, работает только веб-интерфейс.");
+        }
     }
 
     public void start() {
