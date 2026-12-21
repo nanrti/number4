@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Телефонный справочник</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="page">
+    <header class="top">
+        <div>
+            <h1>Телефонный справочник</h1>
+            <p class="sub" id="count"></p>
+        </div>
+        <button type="button" class="btn primary" id="addBtn">+ Добавить абонента</button>
+    </header>
+
+    <section class="panel">
+        <form class="search" id="searchForm">
+            <select id="searchBy" aria-label="Искать по">
+                <option value="surname">По фамилии</option>
+                <option value="phone">По телефону</option>
+            </select>
+            <input id="searchInput" type="search" placeholder="Введите фамилию..." autocomplete="off">
+            <button type="submit" class="btn">Найти</button>
+            <button type="button" class="btn ghost" id="resetBtn">Сбросить</button>
+        </form>
+        <div class="table-wrap" id="content"></div>
+    </section>
+</main>
+
+<dialog id="dialog">
+    <form id="form">
+        <h2 id="dialogTitle"></h2>
+
+        <label>Фамилия
+            <input id="surname" required autocomplete="off">
+        </label>
+        <label>Имя
+            <input id="name" required autocomplete="off">
+        </label>
+
+        <fieldset>
+            <legend>Телефоны (от 1 до 3)</legend>
+            <input id="phone1" placeholder="+79991234567" autocomplete="off">
+            <input id="phone2" placeholder="Второй номер (необязательно)" autocomplete="off">
+            <input id="phone3" placeholder="Третий номер (необязательно)" autocomplete="off">
+        </fieldset>
+
+        <p class="form-error" id="formError" hidden></p>
+
+        <div class="dialog-actions">
+            <button type="button" class="btn ghost" id="cancelBtn">Отмена</button>
+            <button type="submit" class="btn primary">Сохранить</button>
+        </div>
+    </form>
+</dialog>
+
+<div class="toast" id="toast" hidden></div>
+
+<script src="app.js"></script>
+</body>
+</html>
