@@ -1,13 +1,11 @@
 package ru.university.parinova.repository;
 
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Repository;
-import org.sqlite.Function;
 import ru.university.parinova.exception.DatabaseException;
 import ru.university.parinova.model.Abonent;
 
+import javax.sql.DataSource;
 import java.sql.Connection;
-import java.sql.DriverManager;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -20,49 +18,14 @@ import java.util.Optional;
 
 @Repository
 public class AbonentRepositoryDatabaseImpl implements AbonentRepository {
-    private final String url;
+    private final DataSource dataSource;
 
-    public AbonentRepositoryDatabaseImpl(@Value("${app.db.url}") String url) {
-        this.url = url;
-        createTablesIfNotExist();
+    public AbonentRepositoryDatabaseImpl(DataSource dataSource) {
+        this.dataSource = dataSource;
     }
 
     private Connection openConnection() throws SQLException {
-        Connection connection = DriverManager.getConnection(url);
-        try {
-            try (Statement statement = connection.createStatement()) {
-                statement.execute("PRAGMA foreign_keys = ON");
-            }
-            Function.create(connection, "ru_lower", new Function() {
-                @Override
-                protected void xFunc() throws SQLException {
-                    result(value_text(0).toLowerCase());
-                }
-            });
-            return connection;
-        } catch (SQLException e) {
-            connection.close();
-            throw e;
-        }
-    }
-
-    private void createTablesIfNotExist() {
-        String abonentTable = "CREATE TABLE IF NOT EXISTS abonent ("
-                + "id INTEGER PRIMARY KEY AUTOINCREMENT, "
-                + "surname TEXT NOT NULL, "
-                + "name TEXT NOT NULL)";
-        String phoneTable = "CREATE TABLE IF NOT EXISTS phone ("
-                + "id INTEGER PRIMARY KEY AUTOINCREMENT, "
-                + "number TEXT NOT NULL, "
-                + "abonent_id INTEGER NOT NULL, "
-                + "FOREIGN KEY (abonent_id) REFERENCES abonent(id) ON DELETE CASCADE)";
-        try (Connection connection = openConnection();
-             Statement statement = connection.createStatement()) {
-            statement.execute(abonentTable);
-            statement.execute(phoneTable);
-        } catch (SQLException e) {
-            throw new DatabaseException("Не удалось создать таблицы: " + e.getMessage(), e);
-        }
+        return dataSource.getConnection();
     }
 
     @Override
