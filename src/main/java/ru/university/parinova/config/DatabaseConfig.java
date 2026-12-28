@@ -17,7 +17,7 @@ public class DatabaseConfig {
     @Bean
     public DataSource dataSource(@Value("${app.db.url}") String url) {
         SQLiteConfig config = new SQLiteConfig();
-        config.enforceForeignKeys(true);   // нужно для ON DELETE CASCADE
+        config.enforceForeignKeys(true);
         RuSqliteDataSource dataSource = new RuSqliteDataSource(config);
         dataSource.setUrl(url);
         return dataSource;
